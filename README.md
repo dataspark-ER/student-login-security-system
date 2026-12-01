@@ -1,6 +1,6 @@
 # Northstar Student Login System
 
-A polished Python/Tkinter mini project demonstrating a student sign-in screen, password visibility toggle, input checking, failed-attempt lockout, and privacy-conscious local audit logging.
+A polished Python/Tkinter mini project demonstrating the original student sign-in flow and show/hide password checkbox with a redesigned interface.
 
 ## Run
 
@@ -10,16 +10,14 @@ python main.py
 
 Python 3.10+ with Tkinter is required. The project uses only the Python standard library.
 
-## Demo account
+## Local account settings
 
-- Email: `student@example.com`
-- Password: `DemoPass!26`
+The local `.env` file can set the email, password, student name, and department. It is ignored by Git so personal credentials are not uploaded. If `.env` is absent, the app uses a fake demo account: `student@example.com` / `DemoPass!26`.
 
-Set `STUDENT_EMAIL`, `STUDENT_PASSWORD`, `STUDENT_NAME`, and `STUDENT_DEPARTMENT` environment variables to customize the local demo account. The defaults above are demo-only and must not be reused as real account credentials.
+Environment variables `STUDENT_EMAIL`, `STUDENT_PASSWORD`, `STUDENT_NAME`, and `STUDENT_DEPARTMENT` override `.env` settings.
 
 ## Security and privacy choices
 
-- Failed sign-ins are written to `login_events.csv` with a timestamp, entered email, and event type. Passwords are never written to the audit file.
-- Five failed attempts pause the sign-in button for 30 seconds.
-- The earlier webcam recording behavior was removed. The app does not access a camera or record people.
+- Failed sign-ins are written locally to `login_events.csv` with a timestamp and entered email. Passwords are never written to the audit file.
+- The app does not access a camera or record people. Covert camera capture is not included.
 - This is a learning UI, not a production authentication system. A real service needs server-side authentication, password hashing, secure transport, and protected account storage.
